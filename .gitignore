@@ -27,3 +27,4 @@ replay_pid*
 patient-management.iml
 /infrastructure/cdk.out/
 *.cdk.out/
+.env

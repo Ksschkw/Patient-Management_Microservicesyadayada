@@ -23,8 +23,8 @@ public class PatientServiceMetrics {
         Object result = joinPoint.proceed();
 
         // Assume result has isCacheHit() method
-        if (result instanceof com.pm.patientservice.model.PatientResponse) {
-            com.pm.patientservice.model.PatientResponse response = (com.pm.patientservice.model.PatientResponse) result;
+        if (result instanceof com.pm.patientservice.dto.PatientResponseDTO) {
+            com.pm.patientservice.dto.PatientResponseDTO response = (com.pm.patientservice.dto.PatientResponseDTO) result;
             if (!response.isCacheHit()) {
                 meterRegistry.counter("custom.redis.cache.miss", "cache", "patients").increment();
             } else {
