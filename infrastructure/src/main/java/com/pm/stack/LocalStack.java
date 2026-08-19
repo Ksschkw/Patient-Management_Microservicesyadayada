@@ -37,7 +37,7 @@ public class LocalStack extends Stack {
 
         CfnHealthCheck patientDbHealthCheck = createDbHealthCheck(patientServiceDb, "PatientServiceDBHealthCheck");
 
-        CfnCluster mskCluster = createMskCluster();
+        // MskCluster removed in favor of native kafka container
         this.ecsCluster = createEcsCluster();
 
         this.elastiCacheCluster = createRedisCluster();
@@ -55,7 +55,7 @@ public class LocalStack extends Stack {
 
         FargateService analyticsService = createFargateService("AnalyticsService", "analytics-service", List.of(4002), null, null);
 
-        analyticsService.getNode().addDependency(mskCluster);
+        // analyticsService.getNode().addDependency(mskCluster);
 
         FargateService patientService = createFargateService("PatientService",
                 "patient-service",
@@ -69,7 +69,7 @@ public class LocalStack extends Stack {
         patientService.getNode().addDependency(patientServiceDb);
         patientService.getNode().addDependency(patientDbHealthCheck);
         patientService.getNode().addDependency(billingService);
-        patientService.getNode().addDependency(mskCluster);
+        // patientService.getNode().addDependency(mskCluster);
         patientService.getNode().addDependency(elastiCacheCluster);
 
         ApplicationLoadBalancedFargateService apiGateway = createApiGatewayService();
@@ -113,16 +113,7 @@ public class LocalStack extends Stack {
                 .build();
     }
 
-    private CfnCluster createMskCluster() {
-        return CfnCluster.Builder.create(this, "MskCluster")
-                .clusterName("kafka-cluster")
-                .kafkaVersion("2.8.0")
-                .numberOfBrokerNodes(1)
-                .brokerNodeGroupInfo(CfnCluster.BrokerNodeGroupInfoProperty.builder()
-                        .instanceType("kafka.m5.xlarge")
-                        .clientSubnets(vpc.getPrivateSubnets().stream().map(ISubnet::getSubnetId).collect(Collectors.toList()))
-                        .brokerAzDistribution("DEFAULT").build()).build();
-    }
+    // Removed createMskCluster()
 
     private Cluster createEcsCluster() {
         return Cluster.Builder.create(this, "PatientManagementCluster")
@@ -146,7 +137,7 @@ public class LocalStack extends Stack {
                         .build()));
 
         Map<String, String> envVars = new HashMap<>();
-        envVars.put("SPRING_KAFKA_BOOTSTRAP_SERVERS", "localhost.localstack.cloud:4510 localhost.localstack.cloud:4511 localhost.localstack.cloud:4512");
+        envVars.put("SPRING_KAFKA_BOOTSTRAP_SERVERS", "kafka:9092");
 
         envVars.put("SPRING_CACHE_TYPE", "redis");
         envVars.put("SPRING_DATA_REDIS_HOST", elastiCacheCluster.getAttrRedisEndpointAddress());
