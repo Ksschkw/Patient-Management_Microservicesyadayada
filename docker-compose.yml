@@ -70,6 +70,7 @@ services:
       - "4004:4004"
     environment:
       - REDIS_HOST=redis
+      - AUTH_SERVICE_URL=http://auth-service:4005/auth
     depends_on:
       - redis
 

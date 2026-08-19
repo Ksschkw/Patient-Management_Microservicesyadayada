@@ -22,33 +22,30 @@ import java.util.stream.Collectors;
 public class LocalStack extends Stack {
     private final Vpc vpc;
     private final Cluster ecsCluster;
-    private final CfnCacheCluster elastiCacheCluster;
+    private CfnCacheCluster elastiCacheCluster = null;
 
     public LocalStack(final App scope, final String id, final StackProps props) {
         super(scope, id, props);
 
         this.vpc = createVpc();
 
-        DatabaseInstance authServiceDb = createDatabase("AuthServiceDB", "auth-service-db");
-
-        DatabaseInstance patientServiceDb = createDatabase("PatientServiceDB", "patient-service-db");
-
-        CfnHealthCheck authDbHealthCheck = createDbHealthCheck(authServiceDb, "AuthServiceDBHealthCheck");
-
-        CfnHealthCheck patientDbHealthCheck = createDbHealthCheck(patientServiceDb, "PatientServiceDBHealthCheck");
+        // DatabaseInstance authServiceDb = createDatabase("AuthServiceDB", "auth-service-db");
+        // DatabaseInstance patientServiceDb = createDatabase("PatientServiceDB", "patient-service-db");
+        // CfnHealthCheck authDbHealthCheck = createDbHealthCheck(authServiceDb, "AuthServiceDBHealthCheck");
+        // CfnHealthCheck patientDbHealthCheck = createDbHealthCheck(patientServiceDb, "PatientServiceDBHealthCheck");
 
         // MskCluster removed in favor of native kafka container
         this.ecsCluster = createEcsCluster();
 
-        this.elastiCacheCluster = createRedisCluster();
+        // this.elastiCacheCluster = createRedisCluster();
 
 
         FargateService authService = createFargateService("AuthService", "auth-service",
-                List.of(4005), authServiceDb,
+                List.of(4005), null /* authServiceDb */,
                 Map.of("JWT_SECRET", "uZA4YMjrq1K3xtE21BmFcOxyKN2wW24wAn4svKvYFqubSLggtLz4VltJyQG2UyAwntIzDBxeaSXRtU5sEOv8QVOAZi6VdFZIQfba7YIaPHpXED1pHs5yJ1WMN3AxMA2Tvx8tcAygYMm2k0euhT0IHfur904YgdFe9ucrWzBgTjHldEVCJpYs4kYRyCJOK63ziGxJSCZDNX35BbjRHxxYtvZT33ToSizkZluoQ8FrH8XYdzvDA5pLIofm1Xh6iiGH"));
 
-        authService.getNode().addDependency(authDbHealthCheck);
-        authService.getNode().addDependency(authServiceDb);
+        // authService.getNode().addDependency(authDbHealthCheck);
+        // authService.getNode().addDependency(authServiceDb);
 
         FargateService billingService = createFargateService("BillingService", "billing-service", List.of(4001, 9001),
                 null, null);
@@ -60,21 +57,21 @@ public class LocalStack extends Stack {
         FargateService patientService = createFargateService("PatientService",
                 "patient-service",
                 List.of(4000),
-                patientServiceDb,
+                null /* patientServiceDb */,
                 Map.of(
                         "BILLING_SERVICE_ADDRESS", "billing-service.patient-management.local",
                         "BILLING_SERVICE_GRPC_PORT", "9001"
                 ));
 
-        patientService.getNode().addDependency(patientServiceDb);
-        patientService.getNode().addDependency(patientDbHealthCheck);
+        // patientService.getNode().addDependency(patientServiceDb);
+        // patientService.getNode().addDependency(patientDbHealthCheck);
         patientService.getNode().addDependency(billingService);
         // patientService.getNode().addDependency(mskCluster);
-        patientService.getNode().addDependency(elastiCacheCluster);
+        // patientService.getNode().addDependency(elastiCacheCluster);
 
         ApplicationLoadBalancedFargateService apiGateway = createApiGatewayService();
 
-        apiGateway.getNode().addDependency(elastiCacheCluster);
+        // apiGateway.getNode().addDependency(elastiCacheCluster);
 
         FargateService prometheusService = createFargateService(
                 "PrometheusService",
@@ -140,21 +137,17 @@ public class LocalStack extends Stack {
         envVars.put("SPRING_KAFKA_BOOTSTRAP_SERVERS", "kafka:9092");
 
         envVars.put("SPRING_CACHE_TYPE", "redis");
-        envVars.put("SPRING_DATA_REDIS_HOST", elastiCacheCluster.getAttrRedisEndpointAddress());
-        envVars.put("SPRING_DATA_REDIS_PORT", elastiCacheCluster.getAttrRedisEndpointPort());
+        envVars.put("SPRING_DATA_REDIS_HOST", "redis"); // elastiCacheCluster.getAttrRedisEndpointAddress());
+        envVars.put("SPRING_DATA_REDIS_PORT", "6379"); // elastiCacheCluster.getAttrRedisEndpointPort());
 
         if(additionalEnvVars != null) {
             envVars.putAll(additionalEnvVars);
         }
 
-        if(db != null) {
-            envVars.put("SPRING_DATASOURCE_URL", "jdbc:postgresql://%s:%s/%s-db".formatted(
-                    db.getDbInstanceEndpointAddress(),
-                    db.getDbInstanceEndpointPort(),
-                    imageName
-            ));
-            envVars.put("SPRING_DATASOURCE_USERNAME", "admin_user");
-            envVars.put("SPRING_DATASOURCE_PASSWORD", db.getSecret().secretValueFromJson("password").toString());
+        if(imageName.equals("auth-service") || imageName.equals("patient-service")) {
+            envVars.put("SPRING_DATASOURCE_URL", "jdbc:postgresql://postgres:5432/" + imageName.replace("-service", "") + "db");
+            envVars.put("SPRING_DATASOURCE_USERNAME", "postgres");
+            envVars.put("SPRING_DATASOURCE_PASSWORD", "postgres");
             envVars.put("SPRING_JPA_HIBERNATE_DDL_AUTO", "update");
             envVars.put("SPRING_SQL_INIT_MODE", "always");
             envVars.put("SPRING_DATASOURCE_HIKARI_INITIALIZATION_FAIL_TIMEOUT", "60000");
@@ -184,8 +177,8 @@ public class LocalStack extends Stack {
                 .environment(Map.of(
                         "SPRING_PROFILES_ACTIVE", "prod",
                         "AUTH_SERVICE_URL", "http://auth-service.patient-management.local:4005",
-                        "REDIS_HOST", elastiCacheCluster.getAttrRedisEndpointAddress(),
-                        "REDIS_PORT", elastiCacheCluster.getAttrRedisEndpointPort()
+                        "REDIS_HOST", "redis", // elastiCacheCluster.getAttrRedisEndpointAddress(),
+                        "REDIS_PORT", "6379" // elastiCacheCluster.getAttrRedisEndpointPort()
                 ))
                 .portMappings(List.of(4004).stream()
                         .map(port -> PortMapping.builder().containerPort(port).build()).toList()).logging(LogDriver.awsLogs(AwsLogDriverProps.builder()
