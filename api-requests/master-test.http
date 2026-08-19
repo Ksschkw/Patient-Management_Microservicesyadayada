@@ -45,7 +45,7 @@ GET {{gateway}}/api/patients?page=1&size=10&sort=asc&sortField=name
 Authorization: Bearer {{token}}
 
 ###
-@patient_id = b86c64f7-de2e-4ea0-a1c0-01f2b4827824
+@patient_id = paste_patient_id_here
 
 ### Update Patient
 PUT {{gateway}}/api/patients/{{patient_id}}
