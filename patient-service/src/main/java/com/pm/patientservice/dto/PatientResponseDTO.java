@@ -1,6 +1,8 @@
 package com.pm.patientservice.dto;
 
-public class PatientResponseDTO {
+import java.io.Serializable;
+
+public class PatientResponseDTO implements Serializable {
     private String id;
     private String name;
     private String email;

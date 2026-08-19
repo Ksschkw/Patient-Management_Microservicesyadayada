@@ -116,8 +116,17 @@ services:
     image: pm-appointment-service:latest
     ports:
       - "4006:4006"
+    environment:
+      - REDIS_HOST=redis
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/patientdb
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_SQL_INIT_MODE=always
     depends_on:
       - redis
+      - postgres
+      - kafka
 
 volumes:
   localstack_data:

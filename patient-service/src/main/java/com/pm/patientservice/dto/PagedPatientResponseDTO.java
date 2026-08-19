@@ -1,8 +1,9 @@
 package com.pm.patientservice.dto;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class PagedPatientResponseDTO {
+public class PagedPatientResponseDTO implements Serializable {
     private List<PatientResponseDTO> patients;
     private int page;
     private int size;
