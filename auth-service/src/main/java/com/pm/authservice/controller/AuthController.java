@@ -22,6 +22,7 @@ public class AuthController {
     @Operation(summary = "Generate token on user login")
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDTO> login(@RequestBody LoginRequestDTO loginRequestDTO){
+        System.out.println("Login attempt for: " + loginRequestDTO.getEmail());
 
         Optional<String> tokenOptional = authService.authenticate(loginRequestDTO);
 

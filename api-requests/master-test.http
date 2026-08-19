@@ -1,0 +1,81 @@
+@gateway = http://localhost:4004
+@appointment_service = http://localhost:4006
+
+### ====================================================================
+### 1. AUTH SERVICE
+### ====================================================================
+
+### Login to get JWT Token
+# Copy the "token" value from the response and paste it into the @token variable below
+POST {{gateway}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser@test.com",
+  "password": "password"
+}
+
+###
+@token = paste_your_token_here
+
+### Validate Token
+GET {{gateway}}/auth/validate
+Authorization: Bearer {{token}}
+
+### ====================================================================
+### 2. PATIENT SERVICE
+### ====================================================================
+
+### Create Patient
+# This will trigger a Kafka event to create a billing account
+# Note down the ID of the created patient
+POST {{gateway}}/api/patients
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane.doe@example.com",
+  "address": "123 Main St, Tech City",
+  "dateOfBirth": "1990-05-15",
+  "registeredDate": "2026-08-19"
+}
+
+### Get All Patients
+GET {{gateway}}/api/patients?page=0&size=10&sort=asc&sortField=name
+Authorization: Bearer {{token}}
+
+###
+@patient_id = paste_patient_id_here
+
+### Update Patient
+PUT {{gateway}}/api/patients/{{patient_id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Jane Doe Updated",
+  "email": "jane.updated@example.com",
+  "address": "456 New St, Tech City",
+  "dateOfBirth": "1990-05-15"
+}
+
+### Delete Patient
+DELETE {{gateway}}/api/patients/{{patient_id}}
+Authorization: Bearer {{token}}
+
+### ====================================================================
+### 3. APPOINTMENT SERVICE
+### ====================================================================
+
+### Get Appointments By Date Range
+# Note: Since Appointment Service has no explicit gateway route yet, we hit its native port directly
+GET {{appointment_service}}/appointments?from=2026-08-01T00:00:00&to=2026-08-30T23:59:59
+
+### ====================================================================
+### 4. BILLING SERVICE & ANALYTICS SERVICE
+### ====================================================================
+# Note: Billing Service and Analytics Service do not expose REST endpoints directly.
+# - Billing Service provides a gRPC endpoint on port 9001 and consumes Kafka events.
+# - Analytics Service consumes Kafka events to track platform metrics.
+# Both are tested implicitly when creating a patient via the Patient Service.

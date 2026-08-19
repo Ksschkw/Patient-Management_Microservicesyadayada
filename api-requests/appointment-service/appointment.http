@@ -1,0 +1,5 @@
+@host = http://localhost:4004
+
+### Get Appointments By Date Range (via Gateway)
+# The gateway might not route to appointment-service in application.yml yet, but you can test directly on 4006.
+GET http://localhost:4006/appointments?from=2026-08-01T00:00:00&to=2026-08-30T23:59:59

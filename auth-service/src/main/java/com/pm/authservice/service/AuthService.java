@@ -23,11 +23,16 @@ public class AuthService {
     }
 
     public Optional<String> authenticate(LoginRequestDTO loginRequestDTO) {
-        Optional<String> token = userService.findByEmail(loginRequestDTO.getEmail())
-                .filter(u -> passwordEncoder.matches(loginRequestDTO.getPassword(), u.getPassword()))
-                .map(u -> jwtUtil.generateToken(u.getEmail(), u.getRole()));
-
-        return token;
+        Optional<User> userOpt = userService.findByEmail(loginRequestDTO.getEmail());
+        System.out.println("User found: " + userOpt.isPresent());
+        if (userOpt.isPresent()) {
+            boolean matches = passwordEncoder.matches(loginRequestDTO.getPassword(), userOpt.get().getPassword());
+            System.out.println("Password matches: " + matches);
+            if (matches) {
+                return Optional.of(jwtUtil.generateToken(userOpt.get().getEmail(), userOpt.get().getRole()));
+            }
+        }
+        return Optional.empty();
     }
 
     public boolean validateToken(String token) {

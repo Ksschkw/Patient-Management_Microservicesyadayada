@@ -59,6 +59,12 @@ services:
       - "4000:4000"
     environment:
       - REDIS_HOST=redis
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/patientdb
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_SQL_INIT_MODE=always
+      - BILLING_SERVICE_ADDRESS=billing-service
     depends_on:
       - redis
       - postgres
@@ -70,7 +76,7 @@ services:
       - "4004:4004"
     environment:
       - REDIS_HOST=redis
-      - AUTH_SERVICE_URL=http://auth-service:4005/auth
+      - AUTH_SERVICE_URL=http://auth-service:4005
     depends_on:
       - redis
 
@@ -80,6 +86,12 @@ services:
       - "4005:4005"
     environment:
       - REDIS_HOST=redis
+      - JWT_SECRET=uZA4YMjrq1K3xtE21BmFcOxyKN2wW24wAn4svKvYFqubSLggtLz4VltJyQG2UyAwntIzDBxeaSXRtU5sEOv8QVOAZi6VdFZIQfba7YIaPHpXED1pHs5yJ1WMN3AxMA2Tvx8tcAygYMm2k0euhT0IHfur904YgdFe9ucrWzBgTjHldEVCJpYs4kYRyCJOK63ziGxJSCZDNX35BbjRHxxYtvZT33ToSizkZluoQ8FrH8XYdzvDA5pLIofm1Xh6iiGH
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/patientdb
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_SQL_INIT_MODE=always
     depends_on:
       - redis
       - postgres

@@ -1,6 +1,16 @@
 server:
   port: 4004
 
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Patient Service
+        url: /api-docs/patients
+      - name: Auth Service
+        url: /api-docs/auth
+  api-docs:
+    path: /v3/api-docs
+
 auth:
   service:
     url: ${AUTH_SERVICE_URL:http://auth-service:4005/auth}
