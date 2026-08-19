@@ -41,11 +41,11 @@ Content-Type: application/json
 }
 
 ### Get All Patients
-GET {{gateway}}/api/patients?page=1&size=10&sort=asc&sortField=name
+GET {{gateway}}/api/patients?page=1&size=20&sort=asc&sortField=name
 Authorization: Bearer {{token}}
 
 ###
-@patient_id = paste_patient_id_here
+@patient_id = b86c64f7-de2e-4ea0-a1c0-01f2b4827824
 
 ### Update Patient
 PUT {{gateway}}/api/patients/{{patient_id}}
@@ -55,7 +55,7 @@ Content-Type: application/json
 {
   "name": "Jane Doe Updated",
   "email": "jane.updated@example.com",
-  "address": "456 New St, Tech City",
+  "address": "446 New St, Tech City",
   "dateOfBirth": "1990-05-15",
   "registeredDate": "2026-08-19"
 }

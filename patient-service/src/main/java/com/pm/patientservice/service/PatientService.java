@@ -10,6 +10,7 @@ import com.pm.patientservice.mapper.PatientMapper;
 import com.pm.patientservice.model.Patient;
 import com.pm.patientservice.grpc.BillingServiceGrpcClient;
 import com.pm.patientservice.repository.PatientRepository;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -62,6 +63,7 @@ public class PatientService {
                 (int) patientPage.getTotalElements());
     }
 
+    @CacheEvict(value = "patients", allEntries = true)
     public PatientResponseDTO createPatient(PatientRequestDTO patientRequestDTO) {
         if (patientRepository.existsByEmail(patientRequestDTO.getEmail())) {
             throw new EmailAlreadyExistsException("A patient with this email already exists: " + patientRequestDTO.getEmail());
@@ -73,6 +75,7 @@ public class PatientService {
         return PatientMapper.toDTO(newPatient);
     }
 
+    @CacheEvict(value = "patients", allEntries = true)
     public PatientResponseDTO updatePatient(UUID id, PatientRequestDTO patientRequestDTO) {
         Patient patient = patientRepository.findById(id).orElseThrow(() -> new PatientNotFoundException("Patient not found with ID: " + id));
 
@@ -89,6 +92,7 @@ public class PatientService {
         return PatientMapper.toDTO(updatedPatient);
     }
 
+    @CacheEvict(value = "patients", allEntries = true)
     public void deletePatient(UUID id) {
         patientRepository.deleteById(id);
     }
