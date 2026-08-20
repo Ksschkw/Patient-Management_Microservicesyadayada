@@ -1,4 +1,4 @@
-@gateway = http://lb-b7131a6e.elb.localhost.localstack.cloud:4566
+@gateway = http://lb-3424a3e1.elb.localhost.localstack.cloud:4566
 
 ### ====================================================================
 ### 1. AUTH SERVICE
@@ -15,7 +15,7 @@ Content-Type: application/json
 }
 
 ###
-@token = eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0dXNlckB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc4NzE5MDg5NCwiZXhwIjoxNzg3MjI2ODk0fQ.hK3SnuqeyZ2sQvNHrqBOWy8aMpLBImOQXz2LPQ2QnzUIpEZTe-ZdpOSsMBPxK6r--no1wFdwimkabElABrEn6Q
+@token = eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0dXNlckB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc4NzE5NTMxNywiZXhwIjoxNzg3MjMxMzE3fQ.NRIJO9YiAmdi3qrZd_9xLrRkEmBMFWojixEGBeiucknvhrR038rKgr6GmL7S4NysSMGxZSQQx6ZBTsjelz18Uw
 
 ### Validate Token
 GET {{gateway}}/auth/validate
@@ -33,10 +33,10 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "name": "Okafor KOsisochkwu",
-  "email": "kosi@example.com",
-  "address": "123 Island St, Igbuefon",
-  "dateOfBirth": "2005-10-31",
+  "name": "Okafor King",
+  "email": "king@example.com",
+  "address": "124 Island St, Igbuefon",
+  "dateOfBirth": "2005-11-29",
   "registeredDate": "2026-08-20"
 }
 
@@ -45,7 +45,7 @@ GET {{gateway}}/api/patients?page=1&size=20&sort=asc&sortField=name
 Authorization: Bearer {{token}}
 
 ###
-@patient_id = 223e4567-e89b-12d3-a456-426614174007
+@patient_id = b2f6d2f9-26f4-4bfa-b165-03dfdeb5613d
 
 ### Update Patient
 PUT {{gateway}}/api/patients/{{patient_id}}
@@ -53,11 +53,12 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "name": "Jane Doe Updated",
-  "email": "jane.updated@example.com",
-  "address": "446 New St, Tech City",
-  "dateOfBirth": "1990-05-15",
+  "name": "Alice Johnson",
+  "email": "alice.johnson@example.com",
+  "address": "789 Oak St, Capital City",
+  "dateOfBirth": "1978-04-12",
   "registeredDate": "2026-08-19"
+  
 }
 
 ### Delete Patient
@@ -67,6 +68,19 @@ Authorization: Bearer {{token}}
 ### ====================================================================
 ### 3. APPOINTMENT SERVICE
 ### ====================================================================
+
+### Create an Appointment
+# Uses the API Gateway route /api/appointments
+POST {{gateway}}/api/appointments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "patientId": "{{patient_id}}",
+  "startTime": "2026-08-25T10:00:00",
+  "endTime": "2026-08-25T11:00:00",
+  "reason": "Physio Checkup"
+}
 
 ### Get Appointments By Date Range
 # Uses the API Gateway route /api/appointments

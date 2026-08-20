@@ -26,4 +26,9 @@ public class AppointmentController {
   ){
     return appointmentService.getAppointmentsByDateRange(from, to);
   }
+
+  @org.springframework.web.bind.annotation.PostMapping
+  public AppointmentResponseDto createAppointment(@jakarta.validation.Valid @org.springframework.web.bind.annotation.RequestBody com.pm.appointmentservice.dto.AppointmentRequestDto request) {
+    return appointmentService.createAppointment(request);
+  }
 }

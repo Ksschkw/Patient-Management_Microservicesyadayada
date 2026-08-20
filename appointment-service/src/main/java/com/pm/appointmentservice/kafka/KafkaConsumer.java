@@ -23,7 +23,7 @@ public class KafkaConsumer {
 
 
   @KafkaListener(
-      topics = {"patient.created", "patient.updated"},
+      topics = {"patient"},
       groupId = "appointment-service")
   public void consumeEvent(byte[] event) {
     try {

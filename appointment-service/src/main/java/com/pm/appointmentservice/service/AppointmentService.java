@@ -45,4 +45,31 @@ public class AppointmentService {
           return appointmentResponseDto;
         }).toList();
   }
+
+  public AppointmentResponseDto createAppointment(com.pm.appointmentservice.dto.AppointmentRequestDto request) {
+    com.pm.appointmentservice.entity.Appointment appointment = new com.pm.appointmentservice.entity.Appointment(
+        request.getPatientId(),
+        request.getStartTime(),
+        request.getEndTime(),
+        request.getReason()
+    );
+    
+    com.pm.appointmentservice.entity.Appointment saved = appointmentRepository.save(appointment);
+    
+    String name = cachedPatientRepository
+        .findById(saved.getPatientId())
+        .map(CachedPatient::getFullName)
+        .orElse("Unknown");
+
+    AppointmentResponseDto dto = new AppointmentResponseDto();
+    dto.setId(saved.getId());
+    dto.setPatientId(saved.getPatientId());
+    dto.setStartTime(saved.getStartTime());
+    dto.setEndTime(saved.getEndTime());
+    dto.setReason(saved.getReason());
+    dto.setVersion(saved.getVersion());
+    dto.setPatientName(name);
+
+    return dto;
+  }
 }

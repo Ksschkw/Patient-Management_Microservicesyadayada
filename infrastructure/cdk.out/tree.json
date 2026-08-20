@@ -820,7 +820,7 @@
                           },
                           {
                             "name": "SPRING_KAFKA_BOOTSTRAP_SERVERS",
-                            "value": "kafka:9092"
+                            "value": "kafka:29092"
                           },
                           {
                             "name": "SPRING_DATA_REDIS_HOST",
@@ -1239,7 +1239,7 @@
                         "environment": [
                           {
                             "name": "SPRING_KAFKA_BOOTSTRAP_SERVERS",
-                            "value": "kafka:9092"
+                            "value": "kafka:29092"
                           },
                           {
                             "name": "SPRING_DATA_REDIS_HOST",
@@ -1654,7 +1654,7 @@
                         "environment": [
                           {
                             "name": "SPRING_KAFKA_BOOTSTRAP_SERVERS",
-                            "value": "kafka:9092"
+                            "value": "kafka:29092"
                           },
                           {
                             "name": "SPRING_DATA_REDIS_HOST",
@@ -2097,7 +2097,7 @@
                           },
                           {
                             "name": "SPRING_KAFKA_BOOTSTRAP_SERVERS",
-                            "value": "kafka:9092"
+                            "value": "kafka:29092"
                           },
                           {
                             "name": "SPRING_DATA_REDIS_HOST",
@@ -2540,7 +2540,7 @@
                           },
                           {
                             "name": "SPRING_KAFKA_BOOTSTRAP_SERVERS",
-                            "value": "kafka:9092"
+                            "value": "kafka:29092"
                           },
                           {
                             "name": "SPRING_DATA_REDIS_HOST",
@@ -2874,238 +2874,6 @@
               "metadata": []
             }
           },
-          "APIGatewayTaskDefinition": {
-            "id": "APIGatewayTaskDefinition",
-            "path": "localstack/APIGatewayTaskDefinition",
-            "children": {
-              "TaskRole": {
-                "id": "TaskRole",
-                "path": "localstack/APIGatewayTaskDefinition/TaskRole",
-                "children": {
-                  "ImportTaskRole": {
-                    "id": "ImportTaskRole",
-                    "path": "localstack/APIGatewayTaskDefinition/TaskRole/ImportTaskRole",
-                    "constructInfo": {
-                      "fqn": "aws-cdk-lib.Resource",
-                      "version": "2.178.1",
-                      "metadata": []
-                    }
-                  },
-                  "Resource": {
-                    "id": "Resource",
-                    "path": "localstack/APIGatewayTaskDefinition/TaskRole/Resource",
-                    "attributes": {
-                      "aws:cdk:cloudformation:type": "AWS::IAM::Role",
-                      "aws:cdk:cloudformation:props": {
-                        "assumeRolePolicyDocument": {
-                          "Statement": [
-                            {
-                              "Action": "sts:AssumeRole",
-                              "Effect": "Allow",
-                              "Principal": {
-                                "Service": "ecs-tasks.amazonaws.com"
-                              }
-                            }
-                          ],
-                          "Version": "2012-10-17"
-                        }
-                      }
-                    },
-                    "constructInfo": {
-                      "fqn": "aws-cdk-lib.aws_iam.CfnRole",
-                      "version": "2.178.1"
-                    }
-                  }
-                },
-                "constructInfo": {
-                  "fqn": "aws-cdk-lib.aws_iam.Role",
-                  "version": "2.178.1",
-                  "metadata": []
-                }
-              },
-              "Resource": {
-                "id": "Resource",
-                "path": "localstack/APIGatewayTaskDefinition/Resource",
-                "attributes": {
-                  "aws:cdk:cloudformation:type": "AWS::ECS::TaskDefinition",
-                  "aws:cdk:cloudformation:props": {
-                    "containerDefinitions": [
-                      {
-                        "essential": true,
-                        "image": "pm-api-gateway",
-                        "name": "APIGatewayContainer",
-                        "portMappings": [
-                          {
-                            "containerPort": 4004,
-                            "protocol": "tcp"
-                          }
-                        ],
-                        "logConfiguration": {
-                          "logDriver": "awslogs",
-                          "options": {
-                            "awslogs-group": {
-                              "Ref": "ApiGatewayLogGroupA9770429"
-                            },
-                            "awslogs-stream-prefix": "api-gateway",
-                            "awslogs-region": {
-                              "Ref": "AWS::Region"
-                            }
-                          }
-                        },
-                        "environment": [
-                          {
-                            "name": "REDIS_PORT",
-                            "value": "6379"
-                          },
-                          {
-                            "name": "AUTH_SERVICE_URL",
-                            "value": "http://auth-service.patient-management.local:4005"
-                          },
-                          {
-                            "name": "SPRING_PROFILES_ACTIVE",
-                            "value": "prod"
-                          },
-                          {
-                            "name": "REDIS_HOST",
-                            "value": "redis"
-                          }
-                        ]
-                      }
-                    ],
-                    "cpu": "256",
-                    "executionRoleArn": {
-                      "Fn::GetAtt": [
-                        "APIGatewayTaskDefinitionExecutionRole555CBA21",
-                        "Arn"
-                      ]
-                    },
-                    "family": "localstackAPIGatewayTaskDefinitionF109B4B7",
-                    "memory": "512",
-                    "networkMode": "awsvpc",
-                    "requiresCompatibilities": [
-                      "FARGATE"
-                    ],
-                    "taskRoleArn": {
-                      "Fn::GetAtt": [
-                        "APIGatewayTaskDefinitionTaskRole894A199F",
-                        "Arn"
-                      ]
-                    }
-                  }
-                },
-                "constructInfo": {
-                  "fqn": "aws-cdk-lib.aws_ecs.CfnTaskDefinition",
-                  "version": "2.178.1"
-                }
-              },
-              "APIGatewayContainer": {
-                "id": "APIGatewayContainer",
-                "path": "localstack/APIGatewayTaskDefinition/APIGatewayContainer",
-                "constructInfo": {
-                  "fqn": "aws-cdk-lib.aws_ecs.ContainerDefinition",
-                  "version": "2.178.1"
-                }
-              },
-              "ExecutionRole": {
-                "id": "ExecutionRole",
-                "path": "localstack/APIGatewayTaskDefinition/ExecutionRole",
-                "children": {
-                  "ImportExecutionRole": {
-                    "id": "ImportExecutionRole",
-                    "path": "localstack/APIGatewayTaskDefinition/ExecutionRole/ImportExecutionRole",
-                    "constructInfo": {
-                      "fqn": "aws-cdk-lib.Resource",
-                      "version": "2.178.1",
-                      "metadata": []
-                    }
-                  },
-                  "Resource": {
-                    "id": "Resource",
-                    "path": "localstack/APIGatewayTaskDefinition/ExecutionRole/Resource",
-                    "attributes": {
-                      "aws:cdk:cloudformation:type": "AWS::IAM::Role",
-                      "aws:cdk:cloudformation:props": {
-                        "assumeRolePolicyDocument": {
-                          "Statement": [
-                            {
-                              "Action": "sts:AssumeRole",
-                              "Effect": "Allow",
-                              "Principal": {
-                                "Service": "ecs-tasks.amazonaws.com"
-                              }
-                            }
-                          ],
-                          "Version": "2012-10-17"
-                        }
-                      }
-                    },
-                    "constructInfo": {
-                      "fqn": "aws-cdk-lib.aws_iam.CfnRole",
-                      "version": "2.178.1"
-                    }
-                  },
-                  "DefaultPolicy": {
-                    "id": "DefaultPolicy",
-                    "path": "localstack/APIGatewayTaskDefinition/ExecutionRole/DefaultPolicy",
-                    "children": {
-                      "Resource": {
-                        "id": "Resource",
-                        "path": "localstack/APIGatewayTaskDefinition/ExecutionRole/DefaultPolicy/Resource",
-                        "attributes": {
-                          "aws:cdk:cloudformation:type": "AWS::IAM::Policy",
-                          "aws:cdk:cloudformation:props": {
-                            "policyDocument": {
-                              "Statement": [
-                                {
-                                  "Action": [
-                                    "logs:CreateLogStream",
-                                    "logs:PutLogEvents"
-                                  ],
-                                  "Effect": "Allow",
-                                  "Resource": {
-                                    "Fn::GetAtt": [
-                                      "ApiGatewayLogGroupA9770429",
-                                      "Arn"
-                                    ]
-                                  }
-                                }
-                              ],
-                              "Version": "2012-10-17"
-                            },
-                            "policyName": "APIGatewayTaskDefinitionExecutionRoleDefaultPolicy582C1C35",
-                            "roles": [
-                              {
-                                "Ref": "APIGatewayTaskDefinitionExecutionRole555CBA21"
-                              }
-                            ]
-                          }
-                        },
-                        "constructInfo": {
-                          "fqn": "aws-cdk-lib.aws_iam.CfnPolicy",
-                          "version": "2.178.1"
-                        }
-                      }
-                    },
-                    "constructInfo": {
-                      "fqn": "aws-cdk-lib.aws_iam.Policy",
-                      "version": "2.178.1",
-                      "metadata": []
-                    }
-                  }
-                },
-                "constructInfo": {
-                  "fqn": "aws-cdk-lib.aws_iam.Role",
-                  "version": "2.178.1",
-                  "metadata": []
-                }
-              }
-            },
-            "constructInfo": {
-              "fqn": "aws-cdk-lib.aws_ecs.FargateTaskDefinition",
-              "version": "2.178.1",
-              "metadata": []
-            }
-          },
           "ApiGatewayLogGroup": {
             "id": "ApiGatewayLogGroup",
             "path": "localstack/ApiGatewayLogGroup",
@@ -3338,6 +3106,258 @@
                   "version": "2.178.1"
                 }
               },
+              "TaskDef": {
+                "id": "TaskDef",
+                "path": "localstack/APIGatewayService/TaskDef",
+                "children": {
+                  "TaskRole": {
+                    "id": "TaskRole",
+                    "path": "localstack/APIGatewayService/TaskDef/TaskRole",
+                    "children": {
+                      "ImportTaskRole": {
+                        "id": "ImportTaskRole",
+                        "path": "localstack/APIGatewayService/TaskDef/TaskRole/ImportTaskRole",
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.Resource",
+                          "version": "2.178.1",
+                          "metadata": []
+                        }
+                      },
+                      "Resource": {
+                        "id": "Resource",
+                        "path": "localstack/APIGatewayService/TaskDef/TaskRole/Resource",
+                        "attributes": {
+                          "aws:cdk:cloudformation:type": "AWS::IAM::Role",
+                          "aws:cdk:cloudformation:props": {
+                            "assumeRolePolicyDocument": {
+                              "Statement": [
+                                {
+                                  "Action": "sts:AssumeRole",
+                                  "Effect": "Allow",
+                                  "Principal": {
+                                    "Service": "ecs-tasks.amazonaws.com"
+                                  }
+                                }
+                              ],
+                              "Version": "2012-10-17"
+                            }
+                          }
+                        },
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.aws_iam.CfnRole",
+                          "version": "2.178.1"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_iam.Role",
+                      "version": "2.178.1",
+                      "metadata": []
+                    }
+                  },
+                  "Resource": {
+                    "id": "Resource",
+                    "path": "localstack/APIGatewayService/TaskDef/Resource",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::ECS::TaskDefinition",
+                      "aws:cdk:cloudformation:props": {
+                        "containerDefinitions": [
+                          {
+                            "essential": true,
+                            "image": "pm-api-gateway",
+                            "name": "api-gateway",
+                            "portMappings": [
+                              {
+                                "containerPort": 4004,
+                                "protocol": "tcp"
+                              }
+                            ],
+                            "logConfiguration": {
+                              "logDriver": "awslogs",
+                              "options": {
+                                "awslogs-group": {
+                                  "Ref": "ApiGatewayLogGroupA9770429"
+                                },
+                                "awslogs-stream-prefix": "api-gateway",
+                                "awslogs-region": {
+                                  "Ref": "AWS::Region"
+                                }
+                              }
+                            },
+                            "environment": [
+                              {
+                                "name": "BILLING_SERVICE_URL",
+                                "value": "http://billing-service.patient-management.local:4001"
+                              },
+                              {
+                                "name": "ANALYTICS_SERVICE_URL",
+                                "value": "http://analytics-service.patient-management.local:4002"
+                              },
+                              {
+                                "name": "REDIS_HOST",
+                                "value": "redis"
+                              },
+                              {
+                                "name": "REDIS_PORT",
+                                "value": "6379"
+                              },
+                              {
+                                "name": "SPRING_PROFILES_ACTIVE",
+                                "value": "prod"
+                              },
+                              {
+                                "name": "AUTH_SERVICE_URL",
+                                "value": "http://auth-service.patient-management.local:4005"
+                              },
+                              {
+                                "name": "APPOINTMENT_SERVICE_URL",
+                                "value": "http://appointment-service.patient-management.local:4006"
+                              },
+                              {
+                                "name": "SPRING_KAFKA_BOOTSTRAP_SERVERS",
+                                "value": "kafka:29092"
+                              },
+                              {
+                                "name": "PATIENT_SERVICE_URL",
+                                "value": "http://patient-service.patient-management.local:4000"
+                              }
+                            ]
+                          }
+                        ],
+                        "cpu": "256",
+                        "executionRoleArn": {
+                          "Fn::GetAtt": [
+                            "APIGatewayServiceTaskDefExecutionRoleABB799E1",
+                            "Arn"
+                          ]
+                        },
+                        "family": "localstackAPIGatewayServiceTaskDefBC197CE1",
+                        "memory": "512",
+                        "networkMode": "awsvpc",
+                        "requiresCompatibilities": [
+                          "FARGATE"
+                        ],
+                        "taskRoleArn": {
+                          "Fn::GetAtt": [
+                            "APIGatewayServiceTaskDefTaskRole6E54E2E8",
+                            "Arn"
+                          ]
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ecs.CfnTaskDefinition",
+                      "version": "2.178.1"
+                    }
+                  },
+                  "api-gateway": {
+                    "id": "api-gateway",
+                    "path": "localstack/APIGatewayService/TaskDef/api-gateway",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_ecs.ContainerDefinition",
+                      "version": "2.178.1"
+                    }
+                  },
+                  "ExecutionRole": {
+                    "id": "ExecutionRole",
+                    "path": "localstack/APIGatewayService/TaskDef/ExecutionRole",
+                    "children": {
+                      "ImportExecutionRole": {
+                        "id": "ImportExecutionRole",
+                        "path": "localstack/APIGatewayService/TaskDef/ExecutionRole/ImportExecutionRole",
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.Resource",
+                          "version": "2.178.1",
+                          "metadata": []
+                        }
+                      },
+                      "Resource": {
+                        "id": "Resource",
+                        "path": "localstack/APIGatewayService/TaskDef/ExecutionRole/Resource",
+                        "attributes": {
+                          "aws:cdk:cloudformation:type": "AWS::IAM::Role",
+                          "aws:cdk:cloudformation:props": {
+                            "assumeRolePolicyDocument": {
+                              "Statement": [
+                                {
+                                  "Action": "sts:AssumeRole",
+                                  "Effect": "Allow",
+                                  "Principal": {
+                                    "Service": "ecs-tasks.amazonaws.com"
+                                  }
+                                }
+                              ],
+                              "Version": "2012-10-17"
+                            }
+                          }
+                        },
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.aws_iam.CfnRole",
+                          "version": "2.178.1"
+                        }
+                      },
+                      "DefaultPolicy": {
+                        "id": "DefaultPolicy",
+                        "path": "localstack/APIGatewayService/TaskDef/ExecutionRole/DefaultPolicy",
+                        "children": {
+                          "Resource": {
+                            "id": "Resource",
+                            "path": "localstack/APIGatewayService/TaskDef/ExecutionRole/DefaultPolicy/Resource",
+                            "attributes": {
+                              "aws:cdk:cloudformation:type": "AWS::IAM::Policy",
+                              "aws:cdk:cloudformation:props": {
+                                "policyDocument": {
+                                  "Statement": [
+                                    {
+                                      "Action": [
+                                        "logs:CreateLogStream",
+                                        "logs:PutLogEvents"
+                                      ],
+                                      "Effect": "Allow",
+                                      "Resource": {
+                                        "Fn::GetAtt": [
+                                          "ApiGatewayLogGroupA9770429",
+                                          "Arn"
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "Version": "2012-10-17"
+                                },
+                                "policyName": "APIGatewayServiceTaskDefExecutionRoleDefaultPolicy3A4642FA",
+                                "roles": [
+                                  {
+                                    "Ref": "APIGatewayServiceTaskDefExecutionRoleABB799E1"
+                                  }
+                                ]
+                              }
+                            },
+                            "constructInfo": {
+                              "fqn": "aws-cdk-lib.aws_iam.CfnPolicy",
+                              "version": "2.178.1"
+                            }
+                          }
+                        },
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.aws_iam.Policy",
+                          "version": "2.178.1",
+                          "metadata": []
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_iam.Role",
+                      "version": "2.178.1",
+                      "metadata": []
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_ecs.FargateTaskDefinition",
+                  "version": "2.178.1",
+                  "metadata": []
+                }
+              },
               "Service": {
                 "id": "Service",
                 "path": "localstack/APIGatewayService/Service",
@@ -3360,7 +3380,6 @@
                             "rollback": false
                           }
                         },
-                        "desiredCount": 1,
                         "enableEcsManagedTags": false,
                         "healthCheckGracePeriodSeconds": 60,
                         "launchType": "FARGATE",
@@ -3369,7 +3388,7 @@
                             "targetGroupArn": {
                               "Ref": "APIGatewayServiceLBPublicListenerECSGroupF9D8CC70"
                             },
-                            "containerName": "APIGatewayContainer",
+                            "containerName": "api-gateway",
                             "containerPort": 4004
                           }
                         ],
@@ -3395,73 +3414,14 @@
                           }
                         },
                         "serviceName": "api-gateway",
-                        "serviceRegistries": [
-                          {
-                            "registryArn": {
-                              "Fn::GetAtt": [
-                                "APIGatewayServiceCloudmapServiceEDCD9FF9",
-                                "Arn"
-                              ]
-                            }
-                          }
-                        ],
                         "taskDefinition": {
-                          "Ref": "APIGatewayTaskDefinition199BB1B7"
+                          "Ref": "APIGatewayServiceTaskDefAE340F2B"
                         }
                       }
                     },
                     "constructInfo": {
                       "fqn": "aws-cdk-lib.aws_ecs.CfnService",
                       "version": "2.178.1"
-                    }
-                  },
-                  "CloudmapService": {
-                    "id": "CloudmapService",
-                    "path": "localstack/APIGatewayService/Service/CloudmapService",
-                    "children": {
-                      "Resource": {
-                        "id": "Resource",
-                        "path": "localstack/APIGatewayService/Service/CloudmapService/Resource",
-                        "attributes": {
-                          "aws:cdk:cloudformation:type": "AWS::ServiceDiscovery::Service",
-                          "aws:cdk:cloudformation:props": {
-                            "dnsConfig": {
-                              "dnsRecords": [
-                                {
-                                  "type": "A",
-                                  "ttl": 60
-                                }
-                              ],
-                              "namespaceId": {
-                                "Fn::GetAtt": [
-                                  "PatientManagementClusterDefaultServiceDiscoveryNamespace72C5F264",
-                                  "Id"
-                                ]
-                              },
-                              "routingPolicy": "MULTIVALUE"
-                            },
-                            "healthCheckCustomConfig": {
-                              "failureThreshold": 1
-                            },
-                            "name": "api-gateway",
-                            "namespaceId": {
-                              "Fn::GetAtt": [
-                                "PatientManagementClusterDefaultServiceDiscoveryNamespace72C5F264",
-                                "Id"
-                              ]
-                            }
-                          }
-                        },
-                        "constructInfo": {
-                          "fqn": "aws-cdk-lib.aws_servicediscovery.CfnService",
-                          "version": "2.178.1"
-                        }
-                      }
-                    },
-                    "constructInfo": {
-                      "fqn": "aws-cdk-lib.aws_servicediscovery.Service",
-                      "version": "2.178.1",
-                      "metadata": []
                     }
                   },
                   "SecurityGroup": {
@@ -3622,7 +3582,7 @@
                         "environment": [
                           {
                             "name": "SPRING_KAFKA_BOOTSTRAP_SERVERS",
-                            "value": "kafka:9092"
+                            "value": "kafka:29092"
                           },
                           {
                             "name": "SPRING_DATA_REDIS_HOST",
@@ -3980,6 +3940,22 @@
             "constructInfo": {
               "fqn": "constructs.Construct",
               "version": "10.8.1"
+            }
+          },
+          "BootstrapVersion": {
+            "id": "BootstrapVersion",
+            "path": "localstack/BootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.178.1"
+            }
+          },
+          "CheckBootstrapVersion": {
+            "id": "CheckBootstrapVersion",
+            "path": "localstack/CheckBootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnRule",
+              "version": "2.178.1"
             }
           }
         },

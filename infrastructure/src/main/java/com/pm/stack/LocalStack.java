@@ -130,7 +130,7 @@ public class LocalStack extends Stack {
         envVars.put("ANALYTICS_SERVICE_URL", "http://" + analyticsDns);
         envVars.put("REDIS_HOST", "redis");
         envVars.put("REDIS_PORT", "6379");
-        envVars.put("SPRING_KAFKA_BOOTSTRAP_SERVERS", "kafka:9092");
+        envVars.put("SPRING_KAFKA_BOOTSTRAP_SERVERS", "kafka:29092");
 
         return ApplicationLoadBalancedFargateService.Builder.create(this, "APIGatewayService")
                 .cluster(ecsCluster)
