@@ -19,9 +19,13 @@ This hybrid approach allows us to test AWS networking, IAM, and ECS Fargate depl
 **Issue:** `docker-compose.yml` was originally configured to spin up its own `localstack` container, which conflicted with an existing, globally running `localstack-main` container that was already bound to port `4566`. This caused a crash loop.
 **Fix:** We removed the redundant LocalStack definition from `docker-compose.yml` and attached the global `localstack-main` container to the project's Docker network (`patient-management_default`).
 
-### 2. CloudFormation Timeouts
-**Issue:** The deployment script (`localstack-deploy.sh`) failed repeatedly because LocalStack Pro could not provision MSK and RDS instances fast enough before hitting the CloudFormation timeout window.
-**Fix:** We used `jq` and Python scripts to surgically strip these heavy resources from `localstack.template.json` and rewrite the ECS container Environment variables (`SPRING_DATASOURCE_URL`, `SPRING_KAFKA_BOOTSTRAP_SERVERS`) to point to `postgres:5432` and `kafka:9092`.
+### 2. CloudFormation Timeouts & Kafka Connectivity
+**Issue:** The deployment script (`localstack-deploy.sh`) failed repeatedly because LocalStack Pro could not provision MSK and RDS instances fast enough before hitting the CloudFormation timeout window. Furthermore, ECS Tasks within LocalStack failed to connect to the external Kafka container on `9092` due to Docker networking routing limitations.
+**Fix:** We used `jq` and Python scripts to surgically strip these heavy resources from `localstack.template.json` and rewrite the ECS container Environment variables (`SPRING_DATASOURCE_URL`, `SPRING_KAFKA_BOOTSTRAP_SERVERS`) to point to `postgres:5432` and `kafka:29092` (the internal Docker network listener).
+
+### 3. Docker Build Architecture
+**Issue:** Rebuilding the services via `build-fast.sh` required Java 21 to be natively installed on the host machine.
+**Fix:** We converted the `appointment-service` (and other services natively needing it) to use a **multi-stage Docker build**. This approach pulls `maven:3.9-eclipse-temurin-21` inside Docker, completely decoupling the compilation phase from the host environment dependencies.
 
 ## Deployment Guide
 
@@ -31,15 +35,17 @@ This hybrid approach allows us to test AWS networking, IAM, and ECS Fargate depl
    export LOCALSTACK_AUTH_TOKEN="your_localstack_pro_token"
    ```
 2. Ensure you have `localstack-main` running globally.
-3. Start the supporting Docker Compose environment (Postgres, Kafka, Redis, Monitoring):
-   ```bash
-   docker compose up -d
-   ```
 
-### Executing the Deployment Script
-Once LocalStack is healthy (port `4566` is responsive), trigger the deployment script. It handles deleting the old stack, awaiting deletion, and deploying the new stack:
+### Executing the Startup Script
+The recommended approach to start the entire environment (which includes starting the supporting Docker Compose infrastructure, synthesizing CDK, and deploying) is to use `startup.sh`. This script will automatically extract the dynamic API Gateway URL and update your HTTP test files:
 ```bash
-./infrastructure/localstack-deploy.sh
+./startup.sh
+```
+
+### Executing the Shutdown Script
+To completely tear down the Docker Compose environment and wipe any lingering ECS Tasks inside LocalStack to prevent memory leaks:
+```bash
+./shutdown.sh
 ```
 
 ### Verifying the Stack

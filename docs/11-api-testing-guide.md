@@ -105,8 +105,32 @@ curl -X DELETE http://localhost:4004/api/patients/123e4567-e89b-12d3-a456-426614
 ## 3. Appointment Service (`:4006`)
 This service is intentionally decoupled and can be tested directly on its native port.
 
-### A. Get Appointments by Date Range
-**Endpoint:** `GET http://localhost:4006/appointments`
+### A. Create an Appointment
+**Endpoint:** `POST /api/appointments`
+*(Requires JWT Token in Authorization header)*
+
+> [!WARNING]
+> **Unique Constraint Limit**: The PostgreSQL database enforces a strict `appointment_unique_patient_start` constraint. You **cannot** book multiple appointments for the exact same `patientId` at the exact same `startTime`. Doing so will result in a `500 Internal Server Error` (or `409 Conflict` if properly caught). When testing repeatedly with the same patient, ensure you vary the `startTime`.
+
+**Request:**
+```bash
+curl -X POST http://lb-<dynamic-id>.elb.localhost.localstack.cloud:4566/api/appointments \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <YOUR_TOKEN>" \
+  -d '{
+    "patientId": "b2f6d2f9-26f4-4bfa-b165-03dfdeb5613d",
+    "startTime": "2026-08-25T14:00:00",
+    "endTime": "2026-08-25T15:00:00",
+    "reason": "Checkup"
+  }'
+```
+
+### B. Get Appointments by Date Range
+**Endpoint:** `GET /api/appointments`
+*(Requires JWT Token in Authorization header)*
+
+> [!IMPORTANT]
+> The `from` and `to` query parameters are **mandatory**. Sending a request without them will result in a `400 Bad Request`.
 
 **Query Parameters:**
 - `from` (ISO LocalDateTime)
@@ -114,7 +138,8 @@ This service is intentionally decoupled and can be tested directly on its native
 
 **Request:**
 ```bash
-curl -X GET "http://localhost:4006/appointments?from=2026-08-01T00:00:00&to=2026-08-30T23:59:59"
+curl -X GET "http://lb-<dynamic-id>.elb.localhost.localstack.cloud:4566/api/appointments?from=2026-08-01T00:00:00&to=2026-08-30T23:59:59" \
+  -H "Authorization: Bearer <YOUR_TOKEN>"
 ```
 
 ---

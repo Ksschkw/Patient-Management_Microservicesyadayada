@@ -1,4 +1,4 @@
-@gateway = http://lb-3424a3e1.elb.localhost.localstack.cloud:4566
+@gateway = http://lb-eb002947.elb.localhost.localstack.cloud:4566
 
 ### ====================================================================
 ### 1. AUTH SERVICE
@@ -15,7 +15,7 @@ Content-Type: application/json
 }
 
 ###
-@token = eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0dXNlckB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc4NzE5NTMxNywiZXhwIjoxNzg3MjMxMzE3fQ.NRIJO9YiAmdi3qrZd_9xLrRkEmBMFWojixEGBeiucknvhrR038rKgr6GmL7S4NysSMGxZSQQx6ZBTsjelz18Uw
+@token = eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0dXNlckB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc4NzIzMjk4OSwiZXhwIjoxNzg3MjY4OTg5fQ.4Gy8jBEMv-HEl18K6YDs27IRhRrokslMZe9Ixsue46kCuyV5p5LYXoRbu52wPjcO1XPn2CXYqjIm9kZUK6Wg2w
 
 ### Validate Token
 GET {{gateway}}/auth/validate
