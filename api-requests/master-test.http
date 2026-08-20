@@ -1,4 +1,4 @@
-@gateway = http://localhost:4004
+@gateway = http://lb-b7131a6e.elb.localhost.localstack.cloud:4566
 
 ### ====================================================================
 ### 1. AUTH SERVICE
@@ -15,7 +15,7 @@ Content-Type: application/json
 }
 
 ###
-@token = eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0dXNlckB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc4NzE4MTQ2NCwiZXhwIjoxNzg3MjE3NDY0fQ.g_ugSMhA00YjVTbY6_vQkx4O_NUl00SiZbvleTRL7Z0CgRKUfGMgtdBh1W4bJ94j7PIq4XwEfcFb4ZTa-wPlwQ
+@token = eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0dXNlckB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc4NzE5MDg5NCwiZXhwIjoxNzg3MjI2ODk0fQ.hK3SnuqeyZ2sQvNHrqBOWy8aMpLBImOQXz2LPQ2QnzUIpEZTe-ZdpOSsMBPxK6r--no1wFdwimkabElABrEn6Q
 
 ### Validate Token
 GET {{gateway}}/auth/validate
@@ -45,7 +45,7 @@ GET {{gateway}}/api/patients?page=1&size=20&sort=asc&sortField=name
 Authorization: Bearer {{token}}
 
 ###
-@patient_id = b86c64f7-de2e-4ea0-a1c0-01f2b4827824
+@patient_id = 223e4567-e89b-12d3-a456-426614174007
 
 ### Update Patient
 PUT {{gateway}}/api/patients/{{patient_id}}
@@ -76,10 +76,16 @@ Authorization: Bearer {{token}}
 ### ====================================================================
 ### 4. BILLING SERVICE & ANALYTICS SERVICE
 ### ====================================================================
-# Note: Billing Service and Analytics Service do not expose REST endpoints directly.
+# Note: Billing Service and Analytics Service do not expose REST endpoints.
 # - Billing Service provides a gRPC endpoint on port 9001 and consumes Kafka events.
 # - Analytics Service consumes Kafka events to track platform metrics.
-# Both are tested implicitly when creating a patient via the Patient Service.
+# 
+# How to test:
+# 1. Create a Patient using the endpoint above.
+# 2. Check the logs of the billing-service to see the consumed event:
+#    aws --endpoint-url=http://127.0.0.1:4566 logs filter-log-events --log-group-name /ecs/billing-service
+# 3. Check the logs of the analytics-service to see the consumed event:
+#    aws --endpoint-url=http://127.0.0.1:4566 logs filter-log-events --log-group-name /ecs/analytics-service
 
 ### ====================================================================
 ### 5. SWAGGER DOCUMENTATION
