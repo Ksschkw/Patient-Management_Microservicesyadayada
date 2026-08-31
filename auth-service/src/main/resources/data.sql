@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS "users" (
 -- Insert the user if no existing user with the same id or email exists
 INSERT INTO "users" (id, email, password, role)
 SELECT '223e4567-e89b-12d3-a456-426614174006', 'testuser@test.com',
-       '$2a$12$fpGyzfdu1CWhZyUy0iWGTuYM2Z.Ozz1kqkx0Yb.fXkwKJFlZ8VkzC', 'ADMIN'
+       '$2a$12$0TbalMjxtlXUFWC4ApRcpeey7Do5bouhUMsWdXzH724KGDHjKGFAa', 'ADMIN'
     WHERE NOT EXISTS (
     SELECT 1
     FROM "users"

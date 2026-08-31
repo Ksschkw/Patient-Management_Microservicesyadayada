@@ -1,4 +1,4 @@
-@gateway = http://lb-b22ed275.elb.localhost.localstack.cloud:4566
+@gateway = http://lb-f688ff0b.elb.localhost.localstack.cloud:4566
 
 ### ====================================================================
 ### 1. AUTH SERVICE
@@ -15,7 +15,7 @@ Content-Type: application/json
 }
 
 ###
-@token = eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0dXNlckB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc4NzIzNzUxMSwiZXhwIjoxNzg3MjczNTExfQ.FnDrnAxI0nfUDGNIqJc2-F84Ey3tiUKnBpTmB-PIqfkKj9zdG45Ez4Z-y2bAHOGva_t3bNX2Eqd7wvoYNKTHaQ
+@token = eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0dXNlckB0ZXN0LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc4ODE3OTc2MCwiZXhwIjoxNzg4MjE1NzYwfQ.7j1fc-PGM1BQS4bzWgdCm-7emoa8dXsYkkF2wPBHLemI8TQgFaPDKXHZ9VFzoMu_tfM_MAkyuVmLS613zLxGcw
 
 ### Validate Token
 GET {{gateway}}/auth/validate
@@ -45,7 +45,7 @@ GET {{gateway}}/api/patients?page=1&size=20&sort=asc&sortField=name
 Authorization: Bearer {{token}}
 
 ###
-@patient_id = 123e4567-e89b-12d3-a456-426614174000
+@patient_id = 15d63fbd-215a-4aa4-b5f2-01bf9ad6e064
 
 ### Update Patient
 PUT {{gateway}}/api/patients/{{patient_id}}
@@ -77,8 +77,8 @@ Content-Type: application/json
 
 {
   "patientId": "{{patient_id}}",
-  "startTime": "2026-08-25T10:00:00",
-  "endTime": "2026-08-25T11:00:00",
+  "startTime": "2026-09-05T10:00:00",
+  "endTime": "2026-09-05T11:00:00",
   "reason": "Physio Checkup"
 }
 
